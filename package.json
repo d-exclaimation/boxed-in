@@ -1,0 +1,12 @@
+{
+  "name": "boxed-in",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node server/main.ts --host",
+    "check": "tsc --noEmit && node --test test/*.test.ts"
+  },
+  "dependencies": { "three": "0.179.1", "vite": "7.3.8" },
+  "devDependencies": { "@types/node": "22.18.0", "@types/three": "0.179.0", "typescript": "5.9.2" }
+}
