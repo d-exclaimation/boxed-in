@@ -147,7 +147,11 @@ export function menu(stage: Stage, all: Menu | null, begin: (watch: boolean) => 
     page() {
       stage.choose(chosen.scenario);
       popup = null;
-      root = h("div", { class: "menu" }, h("div", { class: "title" }, h("h1", {}, "Boxed In"),
+      const icon = h("picture", {},
+        h("source", { media: "(prefers-reduced-motion: reduce)", srcset: "/boxed-in.svg" }),
+        h("img", { src: "/boxed-in-animated.svg", alt: "", draggable: false }));
+      root = h("div", { class: "menu" }, h("div", { class: "title" },
+        h("h1", {}, icon, "Boxed In"),
         h("div", { class: "setup" }, h("small", {}, "Scenario"), scenario), h("div", { class: "setup" }, h("small", {}, "You"), part), h("div", { class: "setup" }, h("small", {}, "At the table"), table), go));
       drawn();
       // So everyone's there by the time anyone asks who there is.
